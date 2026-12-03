@@ -85,8 +85,8 @@ p{margin:0}
 /* Hero background (test variants) */
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero-bg span{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
-html[data-bg="aurora"] .hero-bg,html[data-bg="glow"] .hero-bg,html[data-bg="sweep"] .hero-bg{opacity:1}
-html[data-bg="aurora"] .hero-photo:not(.hero-cut),html[data-bg="glow"] .hero-photo:not(.hero-cut),html[data-bg="sweep"] .hero-photo:not(.hero-cut){opacity:0}
+html[data-bg] .hero-bg{opacity:1}
+html[data-bg] .hero-photo:not(.hero-cut){opacity:0}
 /* A: aurora, drifting blue/indigo/cyan lights */
 html[data-bg="aurora"] .b1{width:60vw;height:60vw;max-width:780px;max-height:780px;right:-8%;top:-18%;background:#1F6FD1;opacity:.55;animation:drift1 18s ease-in-out infinite alternate}
 html[data-bg="aurora"] .b2{width:46vw;height:46vw;max-width:600px;max-height:600px;right:22%;top:30%;background:#5B3FD6;opacity:.38;animation:drift2 22s ease-in-out infinite alternate}
@@ -104,11 +104,35 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b2{width:90vw;height:90vw;right:20%;top:15%}
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
-@media (prefers-reduced-motion: reduce){.hero-bg span,html[data-bg="sweep"] .hero-bg{animation:none!important}}
+/* D: ember, a warm glow that matches the photo's light */
+html[data-bg="ember"] .hero-bg{background:radial-gradient(38vmax 34vmax at 70% 40%,rgba(255,138,51,.42),rgba(214,74,28,.16) 45%,transparent 70%),radial-gradient(40vmax 30vmax at 100% 0%,rgba(42,152,220,.28),transparent 70%)}
+html[data-bg="ember"] .b1{width:30vw;height:30vw;max-width:420px;max-height:420px;right:18%;top:20%;background:#FF7A2E;opacity:.28;animation:drift2 14s ease-in-out infinite alternate}
+/* E: grid, a digital floor with a glowing horizon */
+.hero-bg .grid,.hero-bg .beam{display:none;position:absolute}
+html[data-bg="grid"] .hero-bg{background:radial-gradient(60vmax 22vmax at 65% 62%,rgba(42,152,220,.5),transparent 70%),linear-gradient(#05070A,#071526)}
+html[data-bg="grid"] .grid{display:block;left:-50%;right:-50%;top:58%;height:90%;transform-origin:50% 0;transform:perspective(420px) rotateX(62deg);background:linear-gradient(rgba(90,190,250,.55) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,rgba(90,190,250,.45) 1px,transparent 1px) 0 0/46px 100%;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%);animation:gridMove 3s linear infinite}
+@keyframes gridMove{to{background-position:0 46px,0 0}}
+/* F: beam, a stage light falling on the coach */
+html[data-bg="beam"] .hero-bg{background:radial-gradient(30vmax 14vmax at 70% 92%,rgba(120,200,255,.35),transparent 70%),#06090C}
+html[data-bg="beam"] .beam{display:block;left:40%;width:60%;top:-6%;height:115%;background:radial-gradient(34% 100% at 50% 0%,rgba(170,220,255,.5),rgba(42,152,220,.18) 55%,transparent 80%);animation:beamPulse 6s ease-in-out infinite alternate}
+@keyframes beamPulse{from{opacity:.75}to{opacity:1}}
+/* G: mesh, layered blue and teal that slowly rotates */
+html[data-bg="mesh"] .hero-bg{background:#081320}
+html[data-bg="mesh"] .b1{width:70vmax;height:70vmax;right:-25%;top:-35%;background:conic-gradient(from 0deg,#1F6FD1,#14B8C4,#0B2A55,#3B5BDB,#1F6FD1);opacity:.55;filter:blur(90px);animation:spin 30s linear infinite}
+html[data-bg="mesh"] .b2{width:40vmax;height:40vmax;right:30%;top:25%;background:#0E3D7A;opacity:.6;animation:drift2 20s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+  html[data-bg="grid"] .grid{top:46%}
+  html[data-bg="beam"] .beam{left:10%;width:90%}
+  html[data-bg="ember"] .hero-bg{background:radial-gradient(70vmax 40vmax at 55% 25%,rgba(255,138,51,.42),rgba(214,74,28,.16) 45%,transparent 70%),radial-gradient(40vmax 30vmax at 100% 0%,rgba(42,152,220,.28),transparent 70%)}
+}
+@media (prefers-reduced-motion: reduce){.hero-bg span,.hero-bg .grid,.hero-bg .beam,html[data-bg="sweep"] .hero-bg{animation:none!important}}
 
 /* Test switcher (beta only) */
-.bg-test{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:35;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,13,16,.85);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bg-test{position:fixed;left:12px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:35;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,13,16,.85);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .bg-test b{align-self:center;padding:0 8px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bg-test::-webkit-scrollbar{display:none}
+.bg-test b,.bg-test button{flex:none}
 .bg-test button{padding:6px 10px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:600 12px var(--body);cursor:pointer}
 .bg-test button[aria-pressed="true"]{background:var(--accent);color:#FFFFFF}
 @keyframes photoIn{from{transform:scale(1.07)}to{transform:none}}
@@ -419,7 +443,7 @@ footer img{height:28px;width:auto}
 </div>
 
 <header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+  <div class="hero-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><i class="grid"></i><i class="beam"></i></div>
   <div class="hero-photo"><div class="inner" id="heroPhoto"><img src="hero-marcos.jpg" alt="Marcos, Ascend coach"></div></div>
   <canvas id="ridges" aria-hidden="true"></canvas>
   <div class="hero-photo hero-cut" aria-hidden="true"><div class="inner"><img src="hero-marcos-cutout.webp" alt=""></div></div>
@@ -622,7 +646,7 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
-<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="aurora" aria-pressed="true">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button></div>
+<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="aurora" aria-pressed="true">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button><button type="button" data-v="ember" aria-pressed="false">Ember</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="beam" aria-pressed="false">Beam</button><button type="button" data-v="mesh" aria-pressed="false">Mesh</button></div>
 
 <div class="dock" id="dock">
   <a class="btn btn-primary" href="#contact">Train with me <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
@@ -727,6 +751,16 @@ footer img{height:28px;width:auto}
     else { sMore.style.maxHeight=''; sMore.classList.remove('open'); var t=sMore.getBoundingClientRect().top; if(t<80) window.scrollBy({top:t-140,behavior:reduce?'auto':'smooth'}); }
   });
   window.addEventListener('resize',function(){ if(sMore.classList.contains('open')) sMore.style.maxHeight=sMore.scrollHeight+'px'; });
+
+  /* Legs fade out: clear down to the waist, then fade toward the bottom */
+  var WAIST=0.59, FADE=0.22, heroImgs=[].slice.call(document.querySelectorAll('.hero-photo img'));
+  function legFade(){ heroImgs.forEach(function(img){ if(!img.naturalWidth) return;
+    var w=img.clientWidth, h=img.clientHeight, sc=Math.max(w/img.naturalWidth,h/img.naturalHeight), dh=img.naturalHeight*sc;
+    var py=parseFloat((getComputedStyle(img).objectPosition.split(' ')[1]||'50%'))/100, off=(h-dh)*py;
+    var a=Math.round(off+WAIST*dh), b=Math.round(off+(WAIST+FADE)*dh), m='linear-gradient(to bottom,#000 '+a+'px,transparent '+b+'px)';
+    img.style.webkitMaskImage=m; img.style.maskImage=m; }); }
+  heroImgs.forEach(function(img){ if(img.complete) legFade(); else img.addEventListener('load',legFade); });
+  window.addEventListener('resize',legFade);
 
   /* Background test switcher */
   var bgBtns=[].slice.call(document.querySelectorAll('.bg-test button'));
