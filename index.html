@@ -80,7 +80,9 @@ p{margin:0}
   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%),linear-gradient(to top,transparent 0%,#000 16%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent 0%,#000 14%),linear-gradient(to top,transparent 0%,#000 16%);mask-composite:intersect}
 .hero-cut::after{content:none}
-.hero-cut img{filter:saturate(.95) contrast(1.06) drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.hero-photo img{filter:brightness(1.08) saturate(.98) contrast(1.05)}
+.hero-cut img{filter:brightness(1.08) saturate(.98) contrast(1.05) drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+@media (min-width:761px){.hero-photo img{filter:brightness(1.32) saturate(1.02) contrast(1.04)}.hero-cut img{filter:brightness(1.32) saturate(1.02) contrast(1.04) drop-shadow(0 30px 60px rgba(0,0,0,.55))}}
 
 /* Hero background (test variants) */
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -89,13 +91,13 @@ html[data-bg] .hero-bg{opacity:1}
 html[data-bg] .hero-photo:not(.hero-cut){opacity:0}
 /* A: aurora, drifting blue/indigo/cyan lights */
 html[data-bg="aurora"] .b1{width:60vw;height:60vw;max-width:780px;max-height:780px;right:-8%;top:-18%;background:#1F6FD1;opacity:.55;animation:drift1 18s ease-in-out infinite alternate}
-html[data-bg="aurora"] .b2{width:46vw;height:46vw;max-width:600px;max-height:600px;right:22%;top:30%;background:#5B3FD6;opacity:.38;animation:drift2 22s ease-in-out infinite alternate}
+html[data-bg="aurora"] .b2{width:46vw;height:46vw;max-width:600px;max-height:600px;right:4%;top:30%;background:#5B3FD6;opacity:.38;animation:drift2 22s ease-in-out infinite alternate}
 html[data-bg="aurora"] .b3{width:40vw;height:40vw;max-width:520px;max-height:520px;right:-4%;bottom:-6%;background:#1FB7E8;opacity:.32;animation:drift3 26s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(-12%,14%) scale(1.15)}}
 @keyframes drift2{to{transform:translate(18%,-12%) scale(.9)}}
 @keyframes drift3{to{transform:translate(-20%,-18%) scale(1.2)}}
 /* B: glow, a light that sits behind the coach and follows the pointer */
-html[data-bg="glow"] .hero-bg{background:radial-gradient(42vmax 42vmax at var(--gx,72%) var(--gy,38%),rgba(42,152,220,.55),rgba(42,152,220,.12) 45%,transparent 70%),radial-gradient(30vmax 20vmax at 80% 100%,rgba(91,63,214,.25),transparent 70%)}
+html[data-bg="glow"] .hero-bg{background:radial-gradient(42vmax 42vmax at var(--gx,84%) var(--gy,38%),rgba(42,152,220,.55),rgba(42,152,220,.12) 45%,transparent 70%),radial-gradient(30vmax 20vmax at 80% 100%,rgba(91,63,214,.25),transparent 70%)}
 /* C: sweep, a slow moving navy-to-blue gradient */
 html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1A2E 30%,#103C6B 55%,#1A6FB0 75%,#0B1A2E 100%);background-size:260% 260%;animation:sweep 16s ease-in-out infinite alternate}
 @keyframes sweep{from{background-position:0% 50%}to{background-position:100% 50%}}
@@ -104,8 +106,12 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b2{width:90vw;height:90vw;right:20%;top:15%}
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
+/* Side: light from the right to match the photo's key light, dark on the left */
+html[data-bg="side"] .hero-bg{background:radial-gradient(48vmax 60vmax at 100% 38%,rgba(150,205,245,.42),rgba(42,152,220,.2) 40%,transparent 72%),linear-gradient(90deg,#05070A 35%,#0A1420 70%,#123049 100%)}
+html[data-bg="side"] .b1{width:26vw;height:60vh;right:-6%;top:6%;background:#BFE3FF;opacity:.16;filter:blur(60px);animation:beamPulse 7s ease-in-out infinite alternate}
+@media (max-width:760px){html[data-bg="side"] .hero-bg{background:radial-gradient(70vmax 60vmax at 105% 22%,rgba(150,205,245,.42),rgba(42,152,220,.2) 40%,transparent 72%),linear-gradient(90deg,#05070A 25%,#0A1420 65%,#123049 100%)}html[data-bg="side"] .b1{width:50vw;height:45vh;top:4%}}
 /* D: ember, a warm glow that matches the photo's light */
-html[data-bg="ember"] .hero-bg{background:radial-gradient(38vmax 34vmax at 70% 40%,rgba(255,138,51,.42),rgba(214,74,28,.16) 45%,transparent 70%),radial-gradient(40vmax 30vmax at 100% 0%,rgba(42,152,220,.28),transparent 70%)}
+html[data-bg="ember"] .hero-bg{background:linear-gradient(90deg,rgba(5,7,10,.7),transparent 55%),radial-gradient(38vmax 34vmax at 88% 40%,rgba(255,138,51,.42),rgba(214,74,28,.16) 45%,transparent 70%),radial-gradient(40vmax 30vmax at 100% 0%,rgba(42,152,220,.28),transparent 70%)}
 html[data-bg="ember"] .b1{width:30vw;height:30vw;max-width:420px;max-height:420px;right:18%;top:20%;background:#FF7A2E;opacity:.28;animation:drift2 14s ease-in-out infinite alternate}
 /* E: grid, a digital floor with a glowing horizon */
 .hero-bg .grid,.hero-bg .beam{display:none;position:absolute}
@@ -646,7 +652,7 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
-<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="aurora" aria-pressed="true">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button><button type="button" data-v="ember" aria-pressed="false">Ember</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="beam" aria-pressed="false">Beam</button><button type="button" data-v="mesh" aria-pressed="false">Mesh</button></div>
+<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="side" aria-pressed="true">Side light</button><button type="button" data-v="aurora" aria-pressed="false">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button><button type="button" data-v="ember" aria-pressed="false">Ember</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="beam" aria-pressed="false">Beam</button><button type="button" data-v="mesh" aria-pressed="false">Mesh</button></div>
 
 <div class="dock" id="dock">
   <a class="btn btn-primary" href="#contact">Train with me <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
@@ -767,7 +773,7 @@ footer img{height:28px;width:auto}
   function setBg(v){ if(v) document.documentElement.setAttribute('data-bg',v); else document.documentElement.removeAttribute('data-bg');
     bgBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v===v?'true':'false'); }); }
   bgBtns.forEach(function(b){ b.addEventListener('click',function(){ setBg(b.dataset.v); }); });
-  setBg('aurora');
+  setBg('side');
   var heroEl=document.getElementById('top'), heroBg=heroEl.querySelector('.hero-bg');
   heroEl.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; var r=heroEl.getBoundingClientRect();
     heroBg.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); heroBg.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%'); });
