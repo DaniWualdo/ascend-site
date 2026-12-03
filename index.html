@@ -107,12 +107,12 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
 /* Contrast: light backdrop behind the coach's shadow side, dark behind his lit side (natural, with grain) */
-html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent 56%,rgba(2,3,4,.85) 72%,#020304 84%),radial-gradient(30vmax 40vmax at 58% 38%,#2C3A47 0%,#1A232C 40%,transparent 72%),radial-gradient(52vmax 50vmax at 56% 32%,rgba(60,78,94,.32),transparent 70%),#07090B}
+html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,68%),rgba(2,3,4,.9) calc((var(--cx,68%) + var(--hx,79%)) / 2),#020304 var(--hx,79%)),radial-gradient(30vmax 40vmax at var(--lx,58%) 38%,#2C3A47 0%,#1A232C 40%,transparent 72%),radial-gradient(52vmax 50vmax at var(--lx,58%) 32%,rgba(60,78,94,.32),transparent 70%),#07090B}
 html[data-bg="contrast"] .hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
-html[data-bg="contrast"] .b1{width:30vw;height:30vw;right:34%;top:4%;background:#3A4A58;opacity:.35;filter:blur(90px);animation:drift1 30s ease-in-out infinite alternate}
+html[data-bg="contrast"] .b1{width:30vw;height:30vw;left:calc(var(--lx,58%) - 15vw);right:auto;top:4%;background:#3A4A58;opacity:.35;filter:blur(90px);animation:drift1 30s ease-in-out infinite alternate}
 @media (max-width:760px){
-  html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent 42%,rgba(2,3,4,.85) 68%,#020304 90%),radial-gradient(50vmax 46vmax at 18% 24%,#2C3A47 0%,#1A232C 42%,transparent 74%),#07090B}
-  html[data-bg="contrast"] .b1{width:70vw;height:70vw;right:auto;left:-15%;top:0}
+  html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,46%),rgba(2,3,4,.9) calc((var(--cx,46%) + var(--hx,58%)) / 2),#020304 var(--hx,58%)),radial-gradient(50vmax 46vmax at var(--lx,18%) 24%,#2C3A47 0%,#1A232C 42%,transparent 74%),#07090B}
+  html[data-bg="contrast"] .b1{width:70vw;height:70vw;right:auto;left:calc(var(--lx,18%) - 35vw);top:0}
 }
 /* Studio: a photographer's painted backdrop, soft slate light behind the coach, vignette and film grain */
 html[data-bg="studio"] .hero-bg{background:radial-gradient(34vmax 40vmax at 72% 36%,#2C3A47 0%,#1A232C 38%,transparent 72%),radial-gradient(60vmax 50vmax at 60% 30%,rgba(60,78,94,.35),transparent 70%),radial-gradient(30vmax 22vmax at 88% 70%,rgba(120,84,60,.16),transparent 70%),#07090B}
@@ -700,6 +700,7 @@ footer img{height:28px;width:auto}
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
   }
+  window.__heroGeo=function(){ return typeof heroGeo!=='undefined'?heroGeo:null; };
   function accent(){ return getComputedStyle(document.documentElement).getPropertyValue('--ridge').trim() || '#FFFFFF'; }
   function hexA(hex,a){ var h=hex.replace('#',''); if(h.length===3)h=h.split('').map(function(c){return c+c}).join(''); var n=parseInt(h,16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; }
   function draw(){
@@ -715,7 +716,8 @@ footer img{height:28px;width:auto}
         x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
       }
       var al=0.05+0.26*(1-k)*(1-k), v=document.documentElement.getAttribute('data-bg');
-      if(v==='contrast'){ var g=ctx.createLinearGradient(0,0,W,0), m=W<700?.42:.55; g.addColorStop(0,'rgba(255,255,255,'+al+')'); g.addColorStop(m,'rgba(255,255,255,'+al+')'); g.addColorStop(Math.min(m+.22,1),'rgba(255,255,255,'+al*.18+')'); g.addColorStop(1,'rgba(255,255,255,'+al*.06+')'); ctx.strokeStyle=g; }
+      if(v==='contrast'){ var gg=window.__heroGeo&&window.__heroGeo(), a2=Math.min(al*1.6,.6), c0=Math.max(0,Math.min(1,(gg?gg.cx:W*.68)/W)), c1=Math.max(c0+.01,Math.min(1,(gg?gg.hx:W*.79)/W));
+        var g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(255,255,255,'+a2*.8+')'); g.addColorStop(Math.max(0,c0-.12),'rgba(255,255,255,'+a2+')'); g.addColorStop(c0,'rgba(255,255,255,'+a2*.75+')'); g.addColorStop(c1,'rgba(255,255,255,'+a2*.06+')'); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.strokeStyle=g; }
       else if(v){ var g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(255,255,255,'+al*.6+')'); g.addColorStop(.6,'rgba(160,215,250,'+(al+.06)+')'); g.addColorStop(1,'rgba(255,255,255,'+al+')'); ctx.strokeStyle=g; } else ctx.strokeStyle=hexA(col,al);
       ctx.lineWidth=1;
       ctx.stroke();
@@ -773,12 +775,16 @@ footer img{height:28px;width:auto}
   window.addEventListener('resize',function(){ if(sMore.classList.contains('open')) sMore.style.maxHeight=sMore.scrollHeight+'px'; });
 
   /* Legs fade out: clear down to the waist, then fade toward the bottom */
+  var heroGeo=null;
   var WAIST=0.59, FADE=0.22, heroImgs=[].slice.call(document.querySelectorAll('.hero-photo img'));
   function legFade(){ heroImgs.forEach(function(img){ if(!img.naturalWidth) return;
     var w=img.clientWidth, h=img.clientHeight, sc=Math.max(w/img.naturalWidth,h/img.naturalHeight), dh=img.naturalHeight*sc;
     var py=parseFloat((getComputedStyle(img).objectPosition.split(' ')[1]||'50%'))/100, off=(h-dh)*py;
     var a=Math.round(off+WAIST*dh), b=Math.round(off+(WAIST+FADE)*dh), m='linear-gradient(to bottom,#000 '+a+'px,transparent '+b+'px)';
-    img.style.webkitMaskImage=m; img.style.maskImage=m; }); }
+    img.style.webkitMaskImage=m; img.style.maskImage=m;
+    if(img.closest('.hero-cut')){ var hr=document.getElementById('top').getBoundingClientRect(), ir=img.getBoundingClientRect(), dw=img.naturalWidth*sc, ox=ir.left-hr.left+(w-dw)/2;
+      heroGeo={cx:ox+0.50*dw, hx:ox+0.635*dw, lx:ox+0.24*dw};
+      var hb=document.querySelector('.hero-bg'); hb.style.setProperty('--cx',Math.round(heroGeo.cx)+'px'); hb.style.setProperty('--hx',Math.round(heroGeo.hx)+'px'); hb.style.setProperty('--lx',Math.round(heroGeo.lx)+'px'); } }); }
   heroImgs.forEach(function(img){ if(img.complete) legFade(); else img.addEventListener('load',legFade); });
   window.addEventListener('resize',legFade);
 
