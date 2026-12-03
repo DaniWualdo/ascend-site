@@ -80,9 +80,9 @@ p{margin:0}
   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%),linear-gradient(to top,transparent 0%,#000 16%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent 0%,#000 14%),linear-gradient(to top,transparent 0%,#000 16%);mask-composite:intersect}
 .hero-cut::after{content:none}
-.hero-photo img{filter:brightness(1.08) saturate(.98) contrast(1.05)}
-.hero-cut img{filter:brightness(1.08) saturate(.98) contrast(1.05) drop-shadow(0 30px 60px rgba(0,0,0,.55))}
-@media (min-width:761px){.hero-photo img{filter:brightness(1.22) saturate(1.02) contrast(1.04)}.hero-cut img{filter:brightness(1.22) saturate(1.02) contrast(1.04) drop-shadow(0 30px 60px rgba(0,0,0,.55))}}
+.hero-photo img{filter:brightness(1.22) saturate(1) contrast(1.04)}
+.hero-cut img{filter:brightness(1.22) saturate(1) contrast(1.04) drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+@media (min-width:761px){.hero-photo img{filter:brightness(1.38) saturate(1.03) contrast(1.03)}.hero-cut img{filter:brightness(1.38) saturate(1.03) contrast(1.03) drop-shadow(0 30px 60px rgba(0,0,0,.55))}}
 
 /* Hero background (test variants) */
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -107,11 +107,11 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
 /* Contrast: light backdrop behind the coach's shadow side, dark behind his lit side (natural, with grain) */
-html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,68%),rgba(2,3,4,.9) calc((var(--cx,68%) + var(--hx,79%)) / 2),#020304 var(--hx,79%)),radial-gradient(30vmax 40vmax at var(--lx,58%) 38%,#2C3A47 0%,#1A232C 40%,transparent 72%),radial-gradient(52vmax 50vmax at var(--lx,58%) 32%,rgba(60,78,94,.32),transparent 70%),#07090B}
+html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,68%),rgba(2,3,4,.9) calc((var(--cx,68%) + var(--hx,79%)) / 2),#020304 var(--hx,79%)),radial-gradient(30vmax 40vmax at var(--lx,58%) 38%,#3A4956 0%,#222D37 40%,transparent 72%),radial-gradient(52vmax 50vmax at var(--lx,58%) 32%,rgba(72,92,110,.38),transparent 70%),#080A0D}
 html[data-bg="contrast"] .hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
-html[data-bg="contrast"] .b1{width:30vw;height:30vw;left:calc(var(--lx,58%) - 15vw);right:auto;top:4%;background:#3A4A58;opacity:.35;filter:blur(90px);animation:drift1 30s ease-in-out infinite alternate}
+html[data-bg="contrast"] .b1{width:30vw;height:30vw;left:calc(var(--lx,58%) - 15vw);right:auto;top:4%;background:#4A5A68;opacity:.38;filter:blur(90px);animation:drift1 30s ease-in-out infinite alternate}
 @media (max-width:760px){
-  html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,46%),rgba(2,3,4,.9) calc((var(--cx,46%) + var(--hx,58%)) / 2),#020304 var(--hx,58%)),radial-gradient(50vmax 46vmax at var(--lx,18%) 24%,#2C3A47 0%,#1A232C 42%,transparent 74%),#07090B}
+  html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent var(--cx,46%),rgba(2,3,4,.9) calc((var(--cx,46%) + var(--hx,58%)) / 2),#020304 var(--hx,58%)),radial-gradient(50vmax 46vmax at var(--lx,18%) 24%,#3A4956 0%,#222D37 42%,transparent 74%),#080A0D}
   html[data-bg="contrast"] .b1{width:70vw;height:70vw;right:auto;left:calc(var(--lx,18%) - 35vw);top:0}
 }
 /* Studio: a photographer's painted backdrop, soft slate light behind the coach, vignette and film grain */
