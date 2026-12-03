@@ -106,6 +106,14 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b2{width:90vw;height:90vw;right:20%;top:15%}
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
+/* Contrast: light backdrop behind the coach's shadow side, dark behind his lit side (natural, with grain) */
+html[data-bg="contrast"] .hero-bg{background:radial-gradient(22vmax 34vmax at 58% 42%,#4A5866 0%,#2C3743 34%,transparent 70%),radial-gradient(40vmax 46vmax at 60% 38%,rgba(70,88,104,.35),transparent 72%),linear-gradient(90deg,transparent 60%,#05070A 82%),#080B0E}
+html[data-bg="contrast"] .hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
+html[data-bg="contrast"] .b1{width:22vw;height:50vh;right:36%;top:14%;background:#5C6C7A;opacity:.28;filter:blur(80px);animation:beamPulse 9s ease-in-out infinite alternate}
+@media (max-width:760px){
+  html[data-bg="contrast"] .hero-bg{background:radial-gradient(34vmax 42vmax at 14% 28%,#55636F 0%,#323E4A 38%,transparent 74%),linear-gradient(90deg,transparent 50%,#05070A 88%),#08090B}
+  html[data-bg="contrast"] .b1{width:60vw;height:40vh;right:auto;left:-10%;top:4%}
+}
 /* Studio: a photographer's painted backdrop, soft slate light behind the coach, vignette and film grain */
 html[data-bg="studio"] .hero-bg{background:radial-gradient(34vmax 40vmax at 72% 36%,#2C3A47 0%,#1A232C 38%,transparent 72%),radial-gradient(60vmax 50vmax at 60% 30%,rgba(60,78,94,.35),transparent 70%),radial-gradient(30vmax 22vmax at 88% 70%,rgba(120,84,60,.16),transparent 70%),#07090B}
 html[data-bg="studio"] .hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
@@ -657,7 +665,7 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
-<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="studio" aria-pressed="true">Studio</button><button type="button" data-v="side" aria-pressed="false">Side light</button><button type="button" data-v="aurora" aria-pressed="false">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button><button type="button" data-v="ember" aria-pressed="false">Ember</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="beam" aria-pressed="false">Beam</button><button type="button" data-v="mesh" aria-pressed="false">Mesh</button></div>
+<div class="bg-test" role="group" aria-label="Background test"><b>Test</b><button type="button" data-v="" aria-pressed="false">Original</button><button type="button" data-v="contrast" aria-pressed="true">Contrast</button><button type="button" data-v="studio" aria-pressed="false">Studio</button><button type="button" data-v="side" aria-pressed="false">Side light</button><button type="button" data-v="aurora" aria-pressed="false">Aurora</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="sweep" aria-pressed="false">Sweep</button><button type="button" data-v="ember" aria-pressed="false">Ember</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="beam" aria-pressed="false">Beam</button><button type="button" data-v="mesh" aria-pressed="false">Mesh</button></div>
 
 <div class="dock" id="dock">
   <a class="btn btn-primary" href="#contact">Train with me <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
@@ -778,7 +786,7 @@ footer img{height:28px;width:auto}
   function setBg(v){ if(v) document.documentElement.setAttribute('data-bg',v); else document.documentElement.removeAttribute('data-bg');
     bgBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v===v?'true':'false'); }); }
   bgBtns.forEach(function(b){ b.addEventListener('click',function(){ setBg(b.dataset.v); }); });
-  setBg('studio');
+  setBg('contrast');
   var heroEl=document.getElementById('top'), heroBg=heroEl.querySelector('.hero-bg');
   heroEl.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; var r=heroEl.getBoundingClientRect();
     heroBg.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); heroBg.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%'); });
