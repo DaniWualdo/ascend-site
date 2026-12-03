@@ -107,12 +107,12 @@ html[data-bg="sweep"] .hero-bg{background:linear-gradient(120deg,#0A0D10 0%,#0B1
   html[data-bg="aurora"] .b3{width:80vw;height:80vw;right:-30%;top:30%;bottom:auto}
 }
 /* Contrast: light backdrop behind the coach's shadow side, dark behind his lit side (natural, with grain) */
-html[data-bg="contrast"] .hero-bg{background:radial-gradient(22vmax 34vmax at 58% 42%,#4A5866 0%,#2C3743 34%,transparent 70%),radial-gradient(40vmax 46vmax at 60% 38%,rgba(70,88,104,.35),transparent 72%),linear-gradient(90deg,transparent 60%,#05070A 82%),#080B0E}
+html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent 56%,rgba(2,3,4,.85) 72%,#020304 84%),radial-gradient(30vmax 40vmax at 58% 38%,#2C3A47 0%,#1A232C 40%,transparent 72%),radial-gradient(52vmax 50vmax at 56% 32%,rgba(60,78,94,.32),transparent 70%),#07090B}
 html[data-bg="contrast"] .hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
-html[data-bg="contrast"] .b1{width:22vw;height:50vh;right:36%;top:14%;background:#5C6C7A;opacity:.28;filter:blur(80px);animation:beamPulse 9s ease-in-out infinite alternate}
+html[data-bg="contrast"] .b1{width:30vw;height:30vw;right:34%;top:4%;background:#3A4A58;opacity:.35;filter:blur(90px);animation:drift1 30s ease-in-out infinite alternate}
 @media (max-width:760px){
-  html[data-bg="contrast"] .hero-bg{background:radial-gradient(34vmax 42vmax at 14% 28%,#55636F 0%,#323E4A 38%,transparent 74%),linear-gradient(90deg,transparent 50%,#05070A 88%),#08090B}
-  html[data-bg="contrast"] .b1{width:60vw;height:40vh;right:auto;left:-10%;top:4%}
+  html[data-bg="contrast"] .hero-bg{background:linear-gradient(90deg,transparent 42%,rgba(2,3,4,.85) 68%,#020304 90%),radial-gradient(50vmax 46vmax at 18% 24%,#2C3A47 0%,#1A232C 42%,transparent 74%),#07090B}
+  html[data-bg="contrast"] .b1{width:70vw;height:70vw;right:auto;left:-15%;top:0}
 }
 /* Studio: a photographer's painted backdrop, soft slate light behind the coach, vignette and film grain */
 html[data-bg="studio"] .hero-bg{background:radial-gradient(34vmax 40vmax at 72% 36%,#2C3A47 0%,#1A232C 38%,transparent 72%),radial-gradient(60vmax 50vmax at 60% 30%,rgba(60,78,94,.35),transparent 70%),radial-gradient(30vmax 22vmax at 88% 70%,rgba(120,84,60,.16),transparent 70%),#07090B}
@@ -715,7 +715,8 @@ footer img{height:28px;width:auto}
         x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
       }
       var al=0.05+0.26*(1-k)*(1-k), v=document.documentElement.getAttribute('data-bg');
-      if(v){ var g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(255,255,255,'+al*.6+')'); g.addColorStop(.6,'rgba(160,215,250,'+(al+.06)+')'); g.addColorStop(1,'rgba(255,255,255,'+al+')'); ctx.strokeStyle=g; } else ctx.strokeStyle=hexA(col,al);
+      if(v==='contrast'){ var g=ctx.createLinearGradient(0,0,W,0), m=W<700?.42:.55; g.addColorStop(0,'rgba(255,255,255,'+al+')'); g.addColorStop(m,'rgba(255,255,255,'+al+')'); g.addColorStop(Math.min(m+.22,1),'rgba(255,255,255,'+al*.18+')'); g.addColorStop(1,'rgba(255,255,255,'+al*.06+')'); ctx.strokeStyle=g; }
+      else if(v){ var g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(255,255,255,'+al*.6+')'); g.addColorStop(.6,'rgba(160,215,250,'+(al+.06)+')'); g.addColorStop(1,'rgba(255,255,255,'+al+')'); ctx.strokeStyle=g; } else ctx.strokeStyle=hexA(col,al);
       ctx.lineWidth=1;
       ctx.stroke();
     }
