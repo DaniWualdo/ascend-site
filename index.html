@@ -152,6 +152,14 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .plan:hover{border-color:var(--accent);transform:translateY(-4px)}
 .plan.feature{background:var(--surface);border-color:var(--accent);position:relative}
 .plan.inperson{position:relative}
+.map-link{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 18px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s}
+.map-link:hover{border-color:var(--accent);background:rgba(42,152,220,.08)}
+.map-link > svg:first-child{color:var(--accent);flex:none}
+.map-link .ml-addr{flex:1 1 auto}
+.map-link .ml-go{color:var(--accent);font-weight:600;white-space:nowrap}
+.map-link .arr{color:var(--accent);margin-left:-4px}
+.lede-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.lede-link:hover{color:var(--accent)}
 .plan .tag{position:absolute;top:-12px;left:28px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
 .plan h3{font-size:32px}
 .plan .price{font-family:var(--display);font-size:56px;line-height:1}
@@ -540,7 +548,7 @@ footer img{height:28px;width:auto}
     <div class="head reveal">
       <p class="eyebrow">Plans</p>
       <h2>Pick your pace</h2>
-      <p class="lede">Online from anywhere, or in person at Iron Fitness Fajardo.</p>
+      <p class="lede">Online from anywhere, or in person at <a class="lede-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener">Iron Fitness Fajardo</a>.</p>
     </div>
     <div class="plan-tabs" role="tablist" aria-label="Plans">
       <button type="button" data-plan="1" aria-pressed="true"><span>12 weeks</span><b>$375</b></button>
@@ -577,6 +585,7 @@ footer img{height:28px;width:auto}
         <h3>In person</h3>
         <p class="price">$25<small> /session</small></p>
         <p class="save">Book your sessions every week. Example: 5 sessions × $25 = $125.</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="ml-addr">410 Av. Montesol, Fajardo</span><span class="ml-go">Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
         <ul>
           <li>Training at Iron Fitness Fajardo</li>
           <li>In-person initial assessment</li>
@@ -820,7 +829,7 @@ footer img{height:28px;width:auto}
     "Let's go":"Vamos","Ready to":"¿Listo para","ascend?":"ascender?",
     "Hit me up with your goal and how many days you can train. I'll get back to you within 24 hours and we'll figure it out together.":"Escríbeme con tu meta y cuántos días puedes entrenar. Te contesto en menos de 24 horas y lo resolvemos juntos.",
     "Accountability partner":"Compañero de responsabilidad y apoyo","Someone in your corner every day. Rough week, low motivation or a big win, I'm there to keep you on track and back you up.":"Alguien en tu esquina todos los días. Una semana difícil, poca motivación o un logro grande, aquí estoy para mantenerte enfocado y apoyarte.",
-    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
+    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Online from anywhere, or in person at":"En línea desde donde sea, o presencial en","Open in Maps":"Abrir en Maps","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
     "/session":"/sesión","Book your sessions every week. Example: 5 sessions × $25 = $125.":"Reservas tus sesiones cada semana. Ejemplo: 5 sesiones × $25 = $125.",
     "Training at Iron Fitness Fajardo":"Entrenamiento en Iron Fitness Fajardo","Book a session":"Reservar sesión","Example":"Ejemplo","This is your day before you open the assigned workout.":"Así se ve tu día antes de abrir el entrenamiento asignado.","Triceps":"Tríceps","Biceps":"Bíceps","& more":"y más","Open menu":"Abrir menú","Close menu":"Cerrar menú","ASCEND 1:1 · Library":"ASCEND 1:1 · Biblioteca","recorded exercises":"ejercicios grabados","Today's workout":"Tu entrenamiento de hoy","45+ exercise library":"Biblioteca de 45+ ejercicios","Technique demo":"Demostración técnica","+ 50 more exercises":"+ 50 ejercicios más","Included with your plan":"Incluido en tu plan","Video and description unlocked with your plan.":"Video y descripción disponibles con tu plan.","Library of 45+ exercises":"Biblioteca de 45+ ejercicios","Every exercise in your plan comes with a recorded demo and a description, so you see how it's done before you do it.":"Cada ejercicio de tu plan viene con video demostrativo y descripción, para que veas cómo se hace antes de hacerlo.","Results":"Resultados","Concept":"Concepto","Before":"Antes","After":"Después","Real results.":"Resultados reales.","\"This is where your client's words go. One or two lines about their experience with Ascend.\"":"“Aquí van las palabras de tu cliente. Una o dos líneas sobre su experiencia con Ascend.”","Client name":"Nombre del cliente","· XX weeks · Online":"· XX semanas · En línea","Weeks":"Semanas","Pounds":"Libras","Plan":"Plan","I want this too":"Yo también quiero","Exercise library":"Biblioteca de ejercicios","recorded exercises.":"ejercicios grabados.","Your plan isn't a list of names. Every exercise comes with a demo video and a description, so you know exactly how to do it from day one.":"Tu plan no es una lista de nombres. Cada ejercicio viene con video demostrativo y descripción, para que sepas exactamente cómo hacerlo desde el primer día.","A demo video for every exercise":"Video demostrativo de cada ejercicio","Step-by-step description and form cues":"Descripción paso a paso y puntos de técnica","Organized by muscle group":"Organizados por grupo muscular","All from your phone":"Todo desde tu celular","Library":"Biblioteca","45+ exercises":"45+ ejercicios","Search exercises":"Buscar ejercicio","All":"Todos","· Video + guide":"· Video + guía","Barbell bench press":"Press de banca con barra","Dumbbell row":"Remo con mancuerna","Goblet squat":"Sentadilla goblet","Dumbbell shoulder press":"Press militar con mancuernas","Hammer curl":"Curl martillo","Romanian deadlift":"Peso muerto rumano","Lat pulldown":"Jalón al pecho","Lateral raises":"Elevaciones laterales","Plank":"Plancha","Dips":"Fondos en paralelas","Chest":"Pecho","Back":"Espalda","Legs":"Pierna","Shoulders":"Hombro","Arms":"Brazos","Core":"Core","Read the full story":"Leer historia completa","Show less":"Ver menos","What comes with every plan.":"Lo que incluye cualquier plan.","12 weeks":"12 semanas","4 weeks":"4 semanas","Soon":"Pronto","What you get":"Lo que recibes","How to start":"Cómo empezar","Format":"Modalidad","Ascend coach":"Coach de Ascend","Swipe to see all plans":"Desliza para ver todos los planes",
     "Three steps and we start. I'll get back to you within 24 hours.":"Tres pasos y arrancamos. Te contesto en menos de 24 horas.",
