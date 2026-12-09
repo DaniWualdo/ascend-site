@@ -152,12 +152,13 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .plan:hover{border-color:var(--accent);transform:translateY(-4px)}
 .plan.feature{background:var(--surface);border-color:var(--accent);position:relative}
 .plan.inperson{position:relative}
-.map-link{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 18px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s}
-.map-link:hover{border-color:var(--accent);background:rgba(42,152,220,.08)}
-.map-link > svg:first-child{color:var(--accent);flex:none}
-.map-link .ml-addr{flex:1 1 auto}
-.map-link .ml-go{color:var(--accent);font-weight:600;white-space:nowrap}
-.map-link .arr{color:var(--accent);margin-left:-4px}
+.gym-loc{display:grid;gap:14px;justify-items:center;margin-top:14px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.gym-loc:hover{border-color:var(--accent);background:rgba(42,152,220,.07)}
+.gym-loc img{width:min(170px,62%);height:auto;opacity:.92}
+.gym-loc .gl-row{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.gym-loc .gl-addr{display:inline-flex;align-items:center;gap:7px}
+.gym-loc .gl-addr svg{color:var(--accent);flex:none}
+.gym-loc .gl-go{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;white-space:nowrap}
 .lede-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.5px}
 .lede-link:hover{color:var(--accent)}
 .plan .tag{position:absolute;top:-12px;left:28px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
@@ -592,7 +593,6 @@ footer img{height:28px;width:auto}
         <h3>In person</h3>
         <p class="price">$25<small> /session</small></p>
         <p class="save">Book your sessions every week. Example: 5 sessions × $25 = $125.</p>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="ml-addr">410 Av. Montesol, Fajardo</span><span class="ml-go">Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
         <ul>
           <li>Training at Iron Fitness Fajardo</li>
           <li>In-person initial assessment</li>
@@ -602,6 +602,10 @@ footer img{height:28px;width:auto}
           <li>Hands-on form coaching</li>
         </ul>
         <a class="btn btn-ghost" href="https://ig.me/m/ascend1on1" target="_blank" rel="noopener">Book a session</a>
+        <a class="gym-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener">
+          <img src="iron-fitness-logo.png" alt="Iron Fitness Gym" width="600" height="164" loading="lazy">
+          <span class="gl-row"><span class="gl-addr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>410 Av. Montesol, Fajardo</span></span><span class="gl-go"><span>Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></span></span>
+        </a>
       </article>
     </div>
     <p class="swipe" aria-hidden="true">Swipe to see all plans</p>
