@@ -286,12 +286,13 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .pc-cta.solid{background:#FFFFFF;color:#0A0D10;box-shadow:none}
 .pc-cta.solid:hover{background:#E6EEF6}
 .pc-note{margin-top:-8px;font-size:14px;color:#9FC4F0}
-.map-link{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 18px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s}
-.map-link:hover{border-color:var(--accent);background:rgba(42,152,220,.08)}
-.map-link > svg:first-child{color:var(--accent);flex:none}
-.map-link .ml-addr{flex:1 1 auto}
-.map-link .ml-go{color:var(--accent);font-weight:600;white-space:nowrap}
-.map-link .arr{color:var(--accent);margin-left:-4px}
+.gym-loc{display:grid;gap:14px;justify-items:center;margin-top:14px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.gym-loc:hover{border-color:var(--accent);background:rgba(42,152,220,.07)}
+.gym-loc img{width:min(170px,62%);height:auto;opacity:.92}
+.gym-loc .gl-row{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.gym-loc .gl-addr{display:inline-flex;align-items:center;gap:7px}
+.gym-loc .gl-addr svg{color:var(--accent);flex:none}
+.gym-loc .gl-go{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;white-space:nowrap}
 .lede-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.5px}
 .lede-link:hover{color:var(--accent)}
 .pc-title{font-family:var(--body);font-weight:700;text-transform:none;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.01em}
@@ -630,7 +631,6 @@ footer img{height:28px;width:auto}
         <a class="pc-cta solid" href="https://ig.me/m/ascend1on1" target="_blank" rel="noopener"><span>Book a session</span></a>
         <p class="pc-price"><sup>$</sup>25<small>/ session</small></p>
         <p class="pc-note">Book your sessions every week. Example: 5 sessions × $25 = $125.</p>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="ml-addr">410 Av. Montesol, Fajardo</span><span class="ml-go">Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
         <ul class="pc-list">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span>Training at Iron Fitness Fajardo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>In-person initial assessment</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg><span>Custom routine built around your needs</span></li>
@@ -638,6 +638,10 @@ footer img{height:28px;width:auto}
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span>Coached 1:1 sessions</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Hands-on form coaching</span></li>
         </ul>
+        <a class="gym-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener">
+          <img src="iron-fitness-logo.png" alt="Iron Fitness Gym" width="600" height="164" loading="lazy">
+          <span class="gl-row"><span class="gl-addr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>410 Av. Montesol, Fajardo</span></span><span class="gl-go"><span>Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></span></span>
+        </a>
       </article>
     </div>
   </div>
