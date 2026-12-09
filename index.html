@@ -285,6 +285,14 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .pc-cta.solid{background:#FFFFFF;color:#0A0D10;box-shadow:none}
 .pc-cta.solid:hover{background:#E6EEF6}
 .pc-note{margin-top:-8px;font-size:14px;color:#9FC4F0}
+.map-link{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 18px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s}
+.map-link:hover{border-color:var(--accent);background:rgba(42,152,220,.08)}
+.map-link > svg:first-child{color:var(--accent);flex:none}
+.map-link .ml-addr{flex:1 1 auto}
+.map-link .ml-go{color:var(--accent);font-weight:600;white-space:nowrap}
+.map-link .arr{color:var(--accent);margin-left:-4px}
+.lede-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.lede-link:hover{color:var(--accent)}
 .pc-title{font-family:var(--body);font-weight:700;text-transform:none;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.01em}
 .pc-sub{margin-top:-8px;font-size:17px;color:rgba(255,255,255,.82)}
 .soon-card .pc-sub{color:var(--muted)}
@@ -576,7 +584,7 @@ footer img{height:28px;width:auto}
     <div class="head reveal">
       <p class="eyebrow">Plans</p>
       <h2>Pick your pace</h2>
-      <p class="lede">Online from anywhere, or in person at Iron Fitness Fajardo.</p>
+      <p class="lede">Online from anywhere, or in person at <a class="lede-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener">Iron Fitness Fajardo</a>.</p>
     </div>
     <div class="pricing reveal">
       <article class="pcard pro" id="proCard" data-term="12">
@@ -615,6 +623,7 @@ footer img{height:28px;width:auto}
         <a class="pc-cta solid" href="https://ig.me/m/ascend1on1" target="_blank" rel="noopener"><span>Book a session</span></a>
         <p class="pc-price"><sup>$</sup>25<small>/ session</small></p>
         <p class="pc-note">Book your sessions every week. Example: 5 sessions × $25 = $125.</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Iron+Fitness+Fajardo&amp;query_place_id=ChIJDcNIrhm9BIwRfJ9FdsiEcUQ" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="ml-addr">410 Av. Montesol, Fajardo</span><span class="ml-go">Open in Maps</span><svg class="arr" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
         <ul class="pc-list">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span>Training at Iron Fitness Fajardo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>In-person initial assessment</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg><span>Custom routine built around your needs</span></li>
@@ -848,7 +857,7 @@ footer img{height:28px;width:auto}
     "Let's go":"Vamos","Ready to":"¿Listo para","ascend?":"ascender?",
     "Hit me up with your goal and how many days you can train. I'll get back to you within 24 hours and we'll figure it out together.":"Escríbeme con tu meta y cuántos días puedes entrenar. Te contesto en menos de 24 horas y lo resolvemos juntos.",
     "Accountability partner":"Compañero de responsabilidad y apoyo","Someone in your corner every day. Rough week, low motivation or a big win, I'm there to keep you on track and back you up.":"Alguien en tu esquina todos los días. Una semana difícil, poca motivación o un logro grande, aquí estoy para mantenerte enfocado y apoyarte.",
-    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
+    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Online from anywhere, or in person at":"En línea desde donde sea, o presencial en","Open in Maps":"Abrir en Maps","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
     "/ session":"/ sesión","Book your sessions every week. Example: 5 sessions × $25 = $125.":"Reservas tus sesiones cada semana. Ejemplo: 5 sesiones × $25 = $125.",
     "Training at Iron Fitness Fajardo":"Entrenamiento en Iron Fitness Fajardo","Book a session":"Reservar sesión","Plan length":"Duración","1:1 coaching, from your phone.":"Coaching 1:1, desde tu celular.","Your plan, your check-ins and your coach, wherever you train.":"Tu plan, tus seguimientos y tu coach, donde sea que entrenes.",
     "/ 12 weeks":"/ 12 semanas","/ 4 weeks":"/ 4 semanas","A focused 12-week plan, all in one payment":"Un plan enfocado de 12 semanas, en un solo pago",
