@@ -322,6 +322,12 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .steps li{display:grid;gap:10px;align-content:start;border-top:1px solid var(--line);padding-top:18px}
 .steps .n{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.12em;color:var(--accent)}
 .steps h3{font-size:30px}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.step-link{color:var(--accent);text-decoration:none}
+.step-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.dm-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);background:var(--accent-soft);color:var(--fg);font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.dm-pill svg{color:var(--accent);flex:none}
+.dm-pill:hover{background:color-mix(in srgb,var(--accent) 26%,transparent);border-color:var(--accent);transform:translateY(-1px)}
 .steps p{color:var(--muted);font-size:16px;max-width:40ch}
 .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(36px,5vw,56px)}
 .channel{background:var(--bg);padding:24px;display:grid;gap:6px;text-decoration:none;transition:background .2s}
@@ -643,7 +649,7 @@ footer img{height:28px;width:auto}
     <h2 class="reveal">Ready to<br><em>ascend?</em></h2>
     <p class="lede reveal" style="margin-top:20px">Three steps and we start. I'll get back to you within 24 hours.</p>
     <ol class="steps reveal">
-      <li><span class="n">01</span><h3>Message me</h3><p>Send me a DM or a WhatsApp with your goal and how many days you can train.</p></li>
+      <li><span class="n">01</span><div class="step-head"><h3><a class="step-link" href="https://ig.me/m/ascend1on1" target="_blank" rel="noopener">Message me</a></h3><a class="dm-pill" href="https://ig.me/m/ascend1on1" target="_blank" rel="noopener" aria-label="Open Instagram DM"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Open DM</span><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a></div><p>Send me a DM or a WhatsApp with your goal and how many days you can train.</p></li>
       <li><span class="n">02</span><h3>Initial assessment</h3><p>You answer a few questions about your goals, history and schedule, and we take your starting weight and photos.</p></li>
       <li><span class="n">03</span><h3>We start</h3><p>I build your routine and we get to work. Every week we check in and adjust together.</p></li>
     </ol>
@@ -858,7 +864,7 @@ footer img{height:28px;width:auto}
     "Let's go":"Vamos","Ready to":"¿Listo para","ascend?":"ascender?",
     "Hit me up with your goal and how many days you can train. I'll get back to you within 24 hours and we'll figure it out together.":"Escríbeme con tu meta y cuántos días puedes entrenar. Te contesto en menos de 24 horas y lo resolvemos juntos.",
     "Accountability partner":"Compañero de responsabilidad y apoyo","Someone in your corner every day. Rough week, low motivation or a big win, I'm there to keep you on track and back you up.":"Alguien en tu esquina todos los días. Una semana difícil, poca motivación o un logro grande, aquí estoy para mantenerte enfocado y apoyarte.",
-    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Online from anywhere, or in person at":"En línea desde donde sea, o presencial en","Open in Maps":"Abrir en Maps","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
+    "Ascend 1:1 Personal Coaching":"Ascend Coaching Personal 1:1","SUMMIT":"CIMA","Open DM":"Abrir DM","Online from anywhere, or in person at":"En línea desde donde sea, o presencial en","Open in Maps":"Abrir en Maps","Online & in person":"En línea y presencial","Online from anywhere, or in person at Iron Fitness Fajardo.":"En línea desde donde sea, o presencial en Iron Fitness Fajardo.",
     "/ session":"/ sesión","Book your sessions every week. Example: 5 sessions × $25 = $125.":"Reservas tus sesiones cada semana. Ejemplo: 5 sesiones × $25 = $125.",
     "Training at Iron Fitness Fajardo":"Entrenamiento en Iron Fitness Fajardo","Book a session":"Reservar sesión","Plan length":"Duración","1:1 coaching, from your phone.":"Coaching 1:1, desde tu celular.","Your plan, your check-ins and your coach, wherever you train.":"Tu plan, tus seguimientos y tu coach, donde sea que entrenes.",
     "/ 12 weeks":"/ 12 semanas","/ 4 weeks":"/ 4 semanas","A focused 12-week plan, all in one payment":"Un plan enfocado de 12 semanas, en un solo pago",
